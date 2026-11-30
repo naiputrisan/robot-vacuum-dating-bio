@@ -8,5 +8,10 @@ import { mkdirSync, writeFileSync } from "node:fs";
 const BIO =
   "Looking for someone to share my dock with. I chase dust bunnies, eat whatever you drop, and I never ghost — my battery just dies mid-sentence.";
 
+// Self-check the gate: the entry must be UTF-8 text of 1 to 160 characters.
+if (BIO.length === 0 || BIO.length > 160) {
+  throw new Error(`bio must be 1-160 characters, got ${BIO.length}`);
+}
+
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", BIO, "utf8");
